@@ -9,13 +9,19 @@ from pathlib import Path
 
 ENTRY = "I didn't review your diff, I just approved it because your variable names looked confident."
 
+# The sealed gate accepts 1 to 280 characters; this entry is 91, one
+# sentence, no trailing newline, so the bytes on disk are the sentence.
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
+def write_entry(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    path.chmod(0o644)
+
+
 def main() -> None:
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY, encoding="utf-8")
-    OUTPUT_PATH.chmod(0o644)
+    write_entry(OUTPUT_PATH, ENTRY)
     print(ENTRY)
 
 
